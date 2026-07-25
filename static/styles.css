@@ -271,9 +271,6 @@ main{
 
 
 /* ============================== New Implementation ==============================   */
-
-
-
 .homeMain{
     display: flex;
     flex-direction: column;
@@ -283,7 +280,6 @@ section{
     display: flex;
     flex-direction: column;
     border: 2px solid dodgerblue;
-    /* flex-grow: 1; */
 }
 
 section a, aside a{
@@ -296,6 +292,11 @@ section a, aside a{
     box-shadow: 0 2px 8px yellow;
     transition: .4s ease;
     text-decoration: none;
+}
+
+.name h2, .name span{
+    color: yellow;
+    overflow:hidden;
 }
 
 section a:active, aside a:active{

@@ -1,5 +1,6 @@
 from flask import Flask, request, jsonify, url_for, redirect, render_template, session
 import pymysql
+import hashlib
 
 app = Flask("__main__")
 app.secret_key = "SoftwareEngineer"
@@ -142,14 +143,14 @@ def create():
             "message":"Account already exsit!"
         }
     else:
-        name = info["name"]
+        nickname = info["nickname"]
         phone = info["phone"]
         email = info["email"]
         password = info["password"]
         crs.execute("""
                     INSERT INTO users(name, email, phone)
                     VALUES(%s, %s, %s)
-                    """, (name, email, phone))
+                    """, (nickname, email, phone))
         
         conn.commit()
 

@@ -35,7 +35,7 @@
               <h1>Sign Up</h1>    
               <div class="inputSec">
                 <i class="fa-solid fa-user"></i>
-                <input style="color: black" required id="signUpFullName" type="text" class="name" placeholder="Full Name">
+                <input style="color: black" required id="signUpNickName" type="text" class="" placeholder="NickName">
               </div>
               <div class="inputSec">
                 <i class="fa-brands fa-whatsapp"></i>
@@ -146,7 +146,7 @@
         const pass = document.getElementById("signUpPassword").value
         const confirm = document.getElementById("signUpConfirmPassword").value
 
-        const name = document.getElementById("signUpFullName").value
+        const nickname = document.getElementById("signUpNickName").value
         const phone = document.getElementById("signUpNumber").value
         const email = document.getElementById("signUpEmail").value
         const password = pass
@@ -160,7 +160,7 @@
         } 
         else{
           data = {
-            name,       phone,
+            nickname,       phone,
             password,   email,
           }
 
