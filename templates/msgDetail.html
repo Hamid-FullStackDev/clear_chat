@@ -17,13 +17,13 @@
     <main class="msgDetail_main">
         {% for key, value in allMsgs.items() %}
             {% for k, v in value.items() %}
-                {% if k == "src" %}
-                    <div class="dst">
+                {% if k == "dst" %}
+                    <div class="src">
                         <p>{{v}}</p>
                     </div>
                 {% endif %}
-                {% if k == "dst" %}
-                    <div class="src">
+                {% if k == "src" %}
+                    <div class="dst">
                         <p>{{v}}</p>
                     </div>
                 {% endif %}

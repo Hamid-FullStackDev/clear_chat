@@ -14,14 +14,14 @@
     </header>
     <main class="homeMain">
         <section class="received active">
-            {% for name, email in namesEmails.items() %}
-                <a href="" class="message">
+            {% for i in idsNamesEmails %}
+                <a href="messageUser/{{i[0]}}" class="message">
                     <div class="icon">
                         <span><i class="fa-solid fa-user"></i></span>
                     </div>
                     <div class="name">
-                        <h2>{{ name }}</h2>
-                        <span>{{ email }}</span>
+                        <h2>{{ i[1] }}</h2>
+                        <span>{{ i[2] }}</span>
                     </div>
                 </a>
             {% endfor %}

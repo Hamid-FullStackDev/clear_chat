@@ -152,7 +152,7 @@ def home():
     (email,) = crs.fetchone()
 
     crs.execute("""
-                SELECT name, email FROM users 
+                SELECT id, name, email FROM users 
                 WHERE id IN (SELECT src_id FROM messages 
                              WHERE dst_id = (%s)
                              UNION 
@@ -160,17 +160,9 @@ def home():
                              WHERE src_id = (%s))
                 """, (user_id, user_id))
     
-    result = crs.fetchall()
-    
-    nameEmails = {}
+    idsNamesEmails = crs.fetchall()
 
-    for i in result:
-        nameEmails[i[0]] = i[1]
-
-    for i, j in nameEmails.items():
-        print(i, j)
-    
-    return render_template("home.html", user_email=email, namesEmails=nameEmails)
+    return render_template("home.html", user_email=email, idsNamesEmails=idsNamesEmails)
 
 
 @app.route("/users")
@@ -219,7 +211,9 @@ def messageUser(usr_id):
         idEmailName["user_name"] = result[1]
         idEmailName["user_email"] = result[2]  
 
-        crs.execute("SELECT id, message FROM messages WHERE src_id = (%s)", (usr_id))
+        user_id = session["user_id"]
+
+        crs.execute("SELECT id, message FROM messages WHERE src_id = (%s) AND dst_id = (%s) ", (usr_id, user_id))
 
         result = crs.fetchall()
 
@@ -228,9 +222,11 @@ def messageUser(usr_id):
         for i in result:
             srcMsgs[i[0]] = {"src":i[1]}
 
+        print(srcMsgs)
+
         conn.commit()
 
-        crs.execute("SELECT id, message FROM messages WHERE dst_id = (%s)", (usr_id))
+        crs.execute("SELECT id, message FROM messages WHERE dst_id = (%s) AND src_id = (%s) ", (usr_id, user_id))
 
         result = crs.fetchall()
 
@@ -238,6 +234,8 @@ def messageUser(usr_id):
 
         for i in result:
             dstMsgs[i[0]] = {"dst":i[1]}
+
+        print(dstMsgs)
 
         conn.commit()
 
@@ -247,6 +245,7 @@ def messageUser(usr_id):
 
         allMsgs = dict(sorted(allMsgs.items()))
 
+        print(allMsgs)
         
 
         return render_template("msgDetail.html", idEmailName=idEmailName, allMsgs=allMsgs)
