@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail</title>
-    <link rel="stylesheet" href="css/all.css">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="msgDetail.css">
+    <link rel="stylesheet" href="../static/css/all.css">
+    <link rel="stylesheet" href="../static/styles.css">
+    <link rel="stylesheet" href="../static/msgDetail.css">
 </head>
 <body>
     <header style="background: dodgerblue;">
-        <a href="home.html" class="BackBtn"><i class="fa-solid fa-arrow-left"></i></a>
-        <h1 style="text-transform: uppercase;">Network Chunk</h1>
-        <h5 style="color: yellow; text-align: center; display: block; margin-bottom: 1rem;">netchunk@amail.com</h5>
+        <a href="/home" class="BackBtn"><i class="fa-solid fa-arrow-left"></i></a>
+        <h1 style="text-transform: uppercase;">{{ idEmailName["user_name"] }}</h1>
+        <h5 style="color: yellow; text-align: center; display: block; margin-bottom: 1rem;">{{ idEmailName["user_email"] }}</h5>
     </header>
     <main class="msgDetail_main">
         <div class="msgR">

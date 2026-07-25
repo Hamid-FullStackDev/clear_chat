@@ -1,6 +1,5 @@
 from flask import Flask, request, jsonify, url_for, redirect, render_template, session
 import pymysql
-import hashlib
 
 app = Flask("__main__")
 app.secret_key = "SoftwareEngineer"
@@ -67,52 +66,6 @@ def login():
     return jsonify(RESP) 
 
 
-@app.route("/home")
-def home():
-    if not "user_id" in session:
-        return redirect(url_for("login"))
-    
-    user_id = session["user_id"]
-
-    conn = pymysql.connect(
-        host="localhost",
-        user="root",
-        database="amail",
-        password="ClearPassword123!@#"
-    )
-
-    crs = conn.cursor()
-
-    crs.execute("""
-                SELECT email FROM users 
-                WHERE id = (%s)
-                """, (user_id,))
-    
-    
-    (email,) = crs.fetchone()
-
-    crs.execute("""
-                SELECT name, email FROM users 
-                WHERE id IN (SELECT src_id FROM messages 
-                             WHERE dst_id = (%s)
-                             UNION 
-                             SELECT dst_id FROM messages
-                             WHERE src_id = (%s))
-                """, (user_id, user_id))
-    
-    result = crs.fetchall()
-    
-    nameEmails = {}
-
-    for i in result:
-        nameEmails[i[0]] = i[1]
-
-    for i, j in nameEmails.items():
-        print(i, j)
-    
-    return render_template("home.html", user_email=email, namesEmails=nameEmails)
-
-
 @app.route("/create", methods=["POST"])
 def create():
     info = request.get_json()
@@ -174,7 +127,99 @@ def create():
     return jsonify(RESP)
 
 
+@app.route("/home")
+def home():
+    if not "user_id" in session:
+        return redirect(url_for("login"))
+    
+    user_id = session["user_id"]
 
+    conn = pymysql.connect(
+        host="localhost",
+        user="root",
+        database="amail",
+        password="ClearPassword123!@#"
+    )
+
+    crs = conn.cursor()
+
+    crs.execute("""
+                SELECT email FROM users 
+                WHERE id = (%s)
+                """, (user_id,))
+    
+    
+    (email,) = crs.fetchone()
+
+    crs.execute("""
+                SELECT name, email FROM users 
+                WHERE id IN (SELECT src_id FROM messages 
+                             WHERE dst_id = (%s)
+                             UNION 
+                             SELECT dst_id FROM messages
+                             WHERE src_id = (%s))
+                """, (user_id, user_id))
+    
+    result = crs.fetchall()
+    
+    nameEmails = {}
+
+    for i in result:
+        nameEmails[i[0]] = i[1]
+
+    for i, j in nameEmails.items():
+        print(i, j)
+    
+    return render_template("home.html", user_email=email, namesEmails=nameEmails)
+
+
+@app.route("/users")
+def users():
+    if not "user_id" in session:
+        return redirect(url_for(login))
+    
+    user_id = session["user_id"]
+    
+    conn = pymysql.connect(
+        host="localhost",
+        user="root",
+        database="amail",
+        password= "ClearPassword123!@#"
+    )
+
+    crs = conn.cursor()
+
+    crs.execute("SELECT id, name, email FROM users WHERE id != (%s) ORDER BY id DESC", (user_id,))
+
+    idNamesEmails = crs.fetchall()
+
+    return render_template("users.html", idsNamesEmails=idNamesEmails)
+
+@app.route("/messageUser/<usr_id>", methods=["GET", "POST"])
+def messageUser(usr_id):
+    if not "user_id" in session:
+        redirect(url_for(login))
+
+    conn = pymysql.connect(
+        host="localhost",
+        user="root",
+        database="amail",
+        password="ClearPassword123!@#"
+    )
+
+    crs = conn.cursor()
+
+    if request.method == "GET":
+        crs.execute("SELECT id, name, email FROM users WHERE id = (%s)", (usr_id,))
+        result = crs.fetchone()
+
+        idEmailName = {}
+
+        idEmailName["user_id"] = result[0] 
+        idEmailName["user_name"] = result[1]
+        idEmailName["user_email"] = result[2]  
+
+        return render_template("msgDetail.html", idEmailName=idEmailName)
 
 
 if __name__ == "__main__":
