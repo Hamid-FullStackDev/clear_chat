@@ -1,0 +1,506 @@
+*{
+    border: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: 0;
+    user-select: none;
+    color: white;
+    font-family: "Bookman Old Style"
+}
+
+body{
+    position: relative;
+    width: 100dvw;
+    background: black
+}
+
+header{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;;
+    padding: 1.5rem 0;
+}
+
+header h1{
+    color: yellow;
+    text-align: center;
+    font-family: "Geometr415 Blk BT"
+    
+}
+
+main{
+    width: 100dvw;
+    height:100dvh;
+    background: black;
+}
+
+.loginBody{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.containter{
+    width: 92dvw;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.parentDiv{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 100%;
+    width: 200%;
+    transition: .7s ease;
+}
+
+.parentDiv.active{
+    transform: translateX(-50%)
+}
+
+.loginForm{
+    flex-shrink: 0;
+    border: 3px solid rgb(22, 95, 168);
+    width: 45%;
+    padding: 30px 0;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px white;
+}
+
+.login h1{
+    color: rgb(22, 95, 168);
+    text-shadow: 4px 4px 10px white,
+                 -4px 4px 10px white,
+                 4px -4px 10px white,
+                 -4px -4px 10px white;
+    font-family: 'Cooper';
+    margin: 10px 0
+}
+
+.login .inputSec{
+    display: flex;
+    align-items: center;
+    border: 3px solid dodgerblue;
+    width: 85%;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    color: black;
+    padding: 10px;
+    transition: .2s ease;
+}
+
+.inputSec:has(input:not(:placeholder-shown)){
+    box-shadow: 0 0 10px white;
+
+}
+
+.login .inputSec input{
+    height: 100%;
+    flex-grow: 1;  
+    background-color: transparent;
+    margin-left: 10px;
+}
+
+.login .inputSec i{
+    color: dodgerblue
+}
+
+.inputSec:focus-within{
+    box-shadow: 0 0 10px black;
+    i{
+        color: rgb(22, 95, 168)
+    }
+}
+
+.login button, .login input[type='submit']{
+    display: block;
+    margin: 10px auto 20px auto;
+    background: rgb(22, 95, 168);
+    color: white;
+    padding: 10px 0;
+    width: 85%;
+    border-radius: 10px;
+    box-shadow: 0 0 10px white;
+    transition: .2s ease;
+    cursor: not-allowed
+}
+
+.submit.disabled, .login input[type="submit"]:disabled{
+    opacity: 0.5;
+}
+
+.login button:active, .login input[type="submit"]:active{
+    transform: scale(.9);
+}
+
+.login .forgot{
+    font-family: 'Constantia';
+    color: white;
+}
+
+.signBtns{
+    color: yellow;
+    text-decoration: none;
+    
+}
+
+.incorrectSection{
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    height: 100dvh;
+    width: 100dvw;
+    z-index: 3050;
+    background: rgb(22, 95, 168, 0.2);
+    backdrop-filter: blur(10px)
+}
+
+.incorrectDiv{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 1.5rem .4rem;
+    border-radius: 30px;
+    box-shadow: 0 0 10px white;
+    width: min(80%, 25rem);
+    text-align: center;
+    background: rgb(22, 95, 168);
+    backdrop-filter: blur(10px)
+}
+
+.incorrectDiv span{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    font-size: 1.7rem;
+    height: 3.5rem;
+    aspect-ratio: 1/1;
+    border-radius: 100%;
+    background: red;
+    box-shadow: 0 0 20px black
+}
+
+#incorrectHeader{
+    color: red;
+    text-shadow: 2px 2px 20px black,
+                 -2px -2px 20px black,
+                 -2px 2px 20px black,
+                 2px -2px 20px black
+    ;
+    font-family: "Geometr415 Blk BT"
+}
+
+
+#incorrectMsg{
+    color: white;
+    line-height: 1.8;
+    margin: 1rem 0;
+    padding: .1rem 1rem;
+}
+
+.incorrectDiv button{
+    display: flex;
+    padding: .5rem 2rem;
+    font-family: "Geometr415 Blk BT";
+    font-size: 1.5rem;
+    border-radius: 20px;
+    background: transparent;
+    box-shadow: 2px 2px 20px red,
+                2px -2px 20px red,
+                -2px 2px 20px red,
+                -2px -2px 20px red;
+    color: red;
+    transition: .4s ease-out
+}
+
+.incorrectDiv button:active{
+    transform: scale(.8);
+    box-shadow: 2px 2px 20px black,
+                2px -2px 20px black,
+                -2px 2px 20px black,
+                -2px -2px 20px black;
+}
+
+
+.passRevieler{
+    color: white;
+    padding: 4px;
+    margin: 4px 4px .8rem 4px
+}
+
+.passRevieler .fa-eye-slash{
+    display: none 
+}
+
+
+.passRevieler.reviel .fa-eye{
+    display: none
+}
+
+.passRevieler.reviel .fa-eye-slash{
+    display: inline
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================== New Implementation ==============================   */
+
+
+
+.homeMain{
+    display: flex;
+    flex-direction: column;
+}
+
+section{
+    display: flex;
+    flex-direction: column;
+    border: 2px solid dodgerblue;
+    /* flex-grow: 1; */
+}
+
+section a, aside a{
+    display: flex;
+    margin: 1rem;
+    background: dodgerblue;
+    height: 3.5rem;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px yellow;
+    transition: .4s ease;
+    text-decoration: none;
+}
+
+section a:active, aside a:active{
+    transform: scale(.8)
+}
+
+section a div, aside a div{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+section a .icon, aside a .icon{
+    width: 20%;
+}
+
+section a .icon span, aside a .icon span{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid yellow;
+    height: 70%;
+    aspect-ratio: 1/1;
+    border-radius: 100%;
+    color: yellow;
+    background: yellow;
+}
+
+section a .icon span i, aside a .icon span i{
+    color: dodgerblue;
+    font-size: 1.3rem;
+}
+
+
+
+aside a{
+    display: flex;
+    justify-content: space-between
+}
+
+aside a > span{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: flex-end;
+    height: 100%;
+    aspect-ratio: 1/1;
+}
+
+aside a i{
+    color: yellow;
+    font-size: 1.2rem;
+}
+
+
+
+
+
+.msgDetail_main{
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.msgR{
+    display:flex;
+    margin: .5rem 0;
+    align-self: flex-start;
+    border: 2px solid yellow;
+    max-width: 90dvw;
+    padding: 1rem;
+    border-radius: 20px;
+    box-shadow: 0 0 10px yellow;
+}
+
+.msgS{
+    display:flex;
+    margin: .5rem 0;
+    align-self: flex-end;
+    border: 2px solid dodgerblue;
+    max-width: 90dvw;
+    padding: 1rem;
+    border-radius: 20px;
+    box-shadow: 0 0 10px dodgerblue;
+}
+
+button, .compose{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: yellow;
+    text-transform: uppercase;
+    background:dodgerblue;
+    width: 40%;
+    height: 3rem;
+    font-family: "Geometr415 Blk BT";
+    font-size: 1.1rem;
+    margin: 0 auto;
+    border-radius: 20px;
+    box-shadow: 0 0 10px yellow;
+    transition: .3s ease;
+    text-decoration: none;
+}
+
+
+button:active{
+    transform: scale(.8);
+}
+
+.BackBtn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid white;
+    height: 2rem;
+    aspect-ratio: 1/1;
+    border-radius: 100%;
+    background: yellow;
+    box-shadow: 0 0 7px black;
+    align-self: flex-start;
+    margin-left: 7%;
+}
+
+.BackBtn i{
+    color: dodgerblue;
+}
+
+.compose{
+    position: fixed;
+    bottom: 3rem;
+    right: 2rem;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 100%;
+    transition: .4s ease;
+}
+
+.compose:active{
+    transform: scale(.8);
+}
+
+.compose i{
+    font-size: 1.4rem;
+    color: yellow;
+}
+
+.sendMain{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 5rem;
+}
+
+.sendMain input, textarea{
+    display: flex;
+    width: 80dvw;
+    margin: 1rem auto;
+    color: black;
+    height: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px dodgerblue;
+    padding: 10px;
+    line-height: 1.8;
+}
+
+textarea{
+    min-height: 20rem;
+} 
+
+
+.searchDiv{
+    display:flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 1rem 20px;
+    background: rgb(27, 26, 26)
+}
+
+.searchDiv input{
+    border-radius: 20px;
+    flex-grow: 1;
+    padding: 0 30px;
+    color: black;
+    height: 3rem;
+    box-shadow: 0 0 10px yellow;
+}
+
+.searchDiv span{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: dodgerblue;
+    height: 3rem;
+    aspect-ratio: 1/1;
+    border-radius: 100%;
+    box-shadow: 0 0 10px yellow;
+    transition: .3s ease;
+}
+
+.searchDiv span i{
+    color: yellow;
+    font-size: 1.5rem
+}
+
+.searchDiv span:active{
+    transform: scale(.8)
+}

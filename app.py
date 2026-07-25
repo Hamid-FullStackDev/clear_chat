@@ -1,0 +1,180 @@
+from flask import Flask, request, jsonify, url_for, redirect, render_template, session
+import pymysql
+
+app = Flask("__main__")
+app.secret_key = "SoftwareEngineer"
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "GET":
+        return render_template("login.html")
+
+    user_info = request.get_json()
+
+    email = user_info["email"]
+    password = user_info["password"]
+
+    conn = pymysql.connect(
+        host="localhost",
+        user="root",
+        database="amail",
+        password="ClearPassword123!@#"
+    )
+
+    crs = conn.cursor()
+
+    crs.execute("SELECT id, email FROM users")
+
+    ids_emails = crs.fetchall()
+
+    user_id = ""
+
+    for i in ids_emails:
+        if email in i:
+            user_id = i[0]
+
+
+    
+
+    if user_id:
+        crs.execute("""
+                    SELECT p.password FROM users_passwords p JOIN users u
+                    ON u.id = p.user_id
+                    WHERE email = (%s)
+                    """, (email))
+        (real_password,) = crs.fetchone()
+
+        if real_password == password:
+            session["user_id"] = user_id
+            RESP = {
+                "access":True,
+                "message":"Successfully logged in"
+            }
+        else:
+            RESP = {
+                "access":False,
+                "message":"Incorrect Password"
+            }
+    else:
+        RESP = {
+            "access":False,
+            "message":"Account does not exist"
+        }
+
+
+    return jsonify(RESP) 
+
+
+@app.route("/home")
+def home():
+    if not "user_id" in session:
+        return redirect(url_for("login"))
+    
+    user_id = session["user_id"]
+
+    conn = pymysql.connect(
+        host="localhost",
+        user="root",
+        database="amail",
+        password="ClearPassword123!@#"
+    )
+
+    crs = conn.cursor()
+
+    crs.execute("""
+                SELECT email FROM users 
+                WHERE id = (%s)
+                """, (user_id,))
+    
+    
+    (email,) = crs.fetchone()
+
+    crs.execute("""
+                SELECT name, email FROM users 
+                WHERE id IN (SELECT src_id FROM messages 
+                             WHERE dst_id = (%s)
+                             UNION 
+                             SELECT dst_id FROM messages
+                             WHERE src_id = (%s))
+                """, (user_id, user_id))
+    
+    result = crs.fetchall()
+    
+    nameEmails = {}
+
+    for i in result:
+        nameEmails[i[0]] = i[1]
+
+    for i, j in nameEmails.items():
+        print(i, j)
+    
+    return render_template("home.html", user_email=email, namesEmails=nameEmails)
+
+
+@app.route("/create", methods=["POST"])
+def create():
+    info = request.get_json()
+
+    email = info["email"]
+
+    conn = pymysql.connect(
+        host="localhost",
+        user="root",
+        database="amail",
+        password="ClearPassword123!@#"
+    )
+
+    crs = conn.cursor()
+
+    crs.execute("SELECT email FROM users")
+
+    emails = crs.fetchall()
+
+    exist = False
+    for i in emails:
+        if email in i:
+            exist = True
+    
+    if exist:
+        RESP = {
+            "access":False,
+            "message":"Account already exsit!"
+        }
+    else:
+        name = info["name"]
+        phone = info["phone"]
+        email = info["email"]
+        password = info["password"]
+        crs.execute("""
+                    INSERT INTO users(name, email, phone)
+                    VALUES(%s, %s, %s)
+                    """, (name, email, phone))
+        
+        conn.commit()
+
+        crs.execute("SELECT id FROM users ORDER BY id DESC LIMIT 1")
+
+        (user_id,) = crs.fetchone()
+
+        crs.execute("""
+                    INSERT INTO users_passwords(user_id, password)
+                    VALUES(%s, %s)
+                    """, (user_id, password))
+        
+        conn.commit()
+
+        RESP = {
+            "access":True,
+            "message":"Account Successfully Created!"
+        }
+    
+
+    return jsonify(RESP)
+
+
+
+
+
+if __name__ == "__main__":
+    app.run(debug=True, host="0.0.0.0", port=8881)

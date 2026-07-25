@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amail messages</title>
+    <link rel="stylesheet" href="../static/css/all.css">
+    <link rel="stylesheet" href="../static/styles.css">
+</head>
+<body>
+    <header style="background: dodgerblue; border: 2px solid dodgerblue">
+        <h1><span style="color: red; font-size: 3rem">A</span>Mail Messagener</h1>
+        <span style="text-align: center; display: block; color: yellow;">{{ user_email }}</span>
+    </header>
+    <main class="homeMain">
+        <section class="received active">
+            {% for name, email in namesEmails.items() %}
+                <a href="" class="message">
+                    <div class="icon">
+                        <span><i class="fa-solid fa-user"></i></span>
+                    </div>
+                    <div class="name">
+                        <h2>{{ name }}</h2>
+                        <span>{{ email }}</span>
+                    </div>
+                </a>
+            {% endfor %}
+        </section>
+    </main>
+    <a href="/users" class="compose"><i class="fa-solid fa-user-friends"></i></a>
+</body>
+</html>

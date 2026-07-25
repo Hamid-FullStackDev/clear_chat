@@ -1,0 +1,42 @@
+body{
+    min-height: 100dvh;
+    position: relative;
+}
+
+footer{
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100dvw;
+    height: 4rem;
+    background: dodgerblue;
+    padding: 0 8px;
+}
+
+footer input{
+    height: 3rem;
+    width: 80%;
+    color: black;
+    border-radius: 20px;
+    padding: 0 20px;
+}
+
+footer span{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100%;
+    border: 2px solid yellow;
+    height: 80%;
+    aspect-ratio: 1/1;
+    color: yellow;
+    box-shadow: 0 0 10px yellow inset;
+    transition: .3s ease
+}
+
+footer span:active{
+    transform: scale(.8);
+}

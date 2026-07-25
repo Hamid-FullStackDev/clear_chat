@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/css/all.css">
+    <link rel="stylesheet" href="../static/styles.css">
+    <script src="../static/login.js" defer></script>
+    <title>Sign in</title>
+</head>
+<body>    
+    <header>
+        <h1><span style="color: red">A</span>Mail Messagener</h1>
+    </header>
+    <main class="loginBody">
+        <div class="containter">
+          <div class="parentDiv">
+            <form id="signInForm" class="loginForm login signIn">
+                <h1>Sign In</h1>
+                <div class="inputSec">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input style="color: black" required type="email" id="signInEmail" name="email" class="emailIP" placeholder="Email">
+                </div>
+                <div class="inputSec">
+                    <i class="fa-solid fa-lock"></i>
+                    <input style="color: black" required type="password" id="signInPassword" name="password" placeholder="Password">
+                </div>
+                <button type="submit" class="submit">Log In</button>
+                <a href="#" class="forgot">Forgot password?</a>
+                <hr style="border: 1px solid white; width: 20%; margin: 15px auto 30px">
+                <p>Don't have an account?</p>
+                <a href="#" class="signBtns signinBtn"><br>Register New Account <i class="fa-solid fa-arrow-right"></i></a>
+            </form>
+            <form id="signUpForm" class="loginForm login signUp">
+              <h1>Sign Up</h1>    
+              <div class="inputSec">
+                <i class="fa-solid fa-user"></i>
+                <input style="color: black" required id="signUpFullName" type="text" class="name" placeholder="Full Name">
+              </div>
+              <div class="inputSec">
+                <i class="fa-brands fa-whatsapp"></i>
+                <input style="color: black" required id="signUpNumber" type="number" class="name" placeholder="WhatsApp Number">
+              </div>
+              <div class="inputSec">
+                  <i class="fa-solid fa-envelope"></i>
+                  <input style="color: black" required id="signUpEmail" type="email" class="emailIP" placeholder="Email">
+              </div>
+              <div class="inputSec">
+                  <i class="fa-solid fa-lock"></i>
+                  <input style="color: black" required id="signUpPassword" type="password" name="password" placeholder="Password">
+              </div>
+              <div class="inputSec">
+                  <i class="fa-solid fa-user-lock"></i>
+                  <input style="color: black" required id="signUpConfirmPassword" type="password" name="confirm-password" placeholder="Confirm Password">
+              </div>
+              <span class="passRevieler">
+                <i class="fa-solid fa-eye"></i>
+                <i class="fa-solid fa-eye-slash"></i>
+              </span>
+              <button type="submit" class="submit">Register</button>
+              <hr style="border: 1px solid white; width: 20%; margin: 15px auto 30px">
+              <p>Already have an account?</p>
+              <a href="#" class="signBtns signupBtn"><br><i class="fa-solid fa-arrow-left"></i> Log in</a>
+            </form>
+          </div>
+        </div>
+    </main>
+
+    <div class="incorrectSection">
+      <div class="incorrectDiv">
+        <span><i class="fa-solid fa-times"></i></span>
+        <div class="incorrectBody">
+          <h1 id="incorrectHeader">Incorrect Credentials!</h1>
+          <h4 id="incorrectMsg">Your email or password is incorrect, please check and try again.</h4>
+        </div>
+        <button id="incorrectOk" type="button">Okay</button>
+      </div>
+    </div>
+    
+    <script>
+      const incorrectSection = document.querySelector(".incorrectSection")
+      const incorrectButton = document.getElementById("incorrectOk") 
+      const incorrectMsg = document.getElementById("incorrectMsg")
+
+
+      incorrectButton.addEventListener("click", () => {
+        setTimeout(() => {
+          incorrectSection.style.display = "none"
+        }, 300);
+      })
+
+      const sign_in_form = document.getElementById("signInForm");
+      
+      sign_in_form.addEventListener("submit", async (e) => {
+        e.preventDefault()
+
+        let email = document.getElementById("signInEmail").value
+        let password = document.getElementById("signInPassword").value
+        
+        const data = {
+          email, password
+        }
+
+        const res = await fetch("/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(data)
+        })
+
+        const body = await res.json()
+
+        let msg = await body.message
+        let access = await body.access
+
+        if (access){
+          window.location.href = "/home"
+        } else{
+          incorrectSection.style.display = "flex"
+          document.getElementById("incorrectMsg").textContent = msg
+        }
+      })
+    </script>
+    <script>
+      const new_pass = document.getElementById("signUpPassword")
+      const con_pass = document.getElementById("signUpConfirmPassword")
+      const passRevieler = document.querySelector(".passRevieler");
+
+      passRevieler.addEventListener("click", () =>{
+        passRevieler.classList.toggle("reviel")
+        if (new_pass.type === "password"){
+          new_pass.setAttribute("type", "text")
+          con_pass.setAttribute("type", "text")
+        } else {
+          new_pass.setAttribute("type", "password")
+          con_pass.setAttribute("type", "password")
+        }
+      })
+
+      const signUpForm = document.getElementById("signUpForm")
+
+      signUpForm.addEventListener("submit", async (e) => {
+        e.preventDefault()
+
+        const pass = document.getElementById("signUpPassword").value
+        const confirm = document.getElementById("signUpConfirmPassword").value
+
+        const name = document.getElementById("signUpFullName").value
+        const phone = document.getElementById("signUpNumber").value
+        const email = document.getElementById("signUpEmail").value
+        const password = pass
+        
+        if (!(pass === confirm)){
+          incorrectMsg.textContent = "You passwords does not match. Please insert it correctly."
+          incorrectSection.style.display = "flex"
+        } else if (!(phone.length === 11)){
+          incorrectMsg.textContent = "WhatsApp phone Number must be 11 in digit"
+          incorrectSection.style.display = "flex"
+        } 
+        else{
+          data = {
+            name,       phone,
+            password,   email,
+          }
+
+          const res = await fetch("/create", {
+            method: "POST",
+            headers: {
+              "Content-Type":"application/json"
+            },
+            body: JSON.stringify(data)
+          })
+
+          const jsonBody = await res.json();
+
+          if (jsonBody.access){
+            alert(jsonBody.message)
+            window.location.href = "/home"
+          } else{
+            incorrectMsg.textContent = jsonBody.message;
+            incorrectSection.style.display = "flex";
+          }
+        }
+
+      })
+    </script>
+</body>
+</html>
