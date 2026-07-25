@@ -15,29 +15,20 @@
         <h5 style="color: yellow; text-align: center; display: block; margin-bottom: 1rem;">{{ idEmailName["user_email"] }}</h5>
     </header>
     <main class="msgDetail_main">
-        <div class="msgR">
-            <p>
-                Hey, from here netchunk.
-                Why not work together to learn subnetting. 🍔
-                You know it is one of the greatest skills in networking.
-                And especially for you contepleting going to Turkey.
-                You'll gonna love that.
-            </p>
-        </div>
-        <div class="msgS">
-            <p>Hi</p>
-        </div>
-        
-        <div class="msgS">
-            <p>Did you came today?</p>
-        </div>
-        
-        <div class="msgR">
-            <p>
-                No, I did not come yet. 
-                Did you?
-            </p>
-        </div>
+        {% for key, value in allMsgs.items() %}
+            {% for k, v in value.items() %}
+                {% if k == "src" %}
+                    <div class="dst">
+                        <p>{{v}}</p>
+                    </div>
+                {% endif %}
+                {% if k == "dst" %}
+                    <div class="src">
+                        <p>{{v}}</p>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endfor %}
     </main>
     <footer>
         <input type="text" placeholder="Enter message...">

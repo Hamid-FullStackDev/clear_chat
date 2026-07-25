@@ -219,7 +219,37 @@ def messageUser(usr_id):
         idEmailName["user_name"] = result[1]
         idEmailName["user_email"] = result[2]  
 
-        return render_template("msgDetail.html", idEmailName=idEmailName)
+        crs.execute("SELECT id, message FROM messages WHERE src_id = (%s)", (usr_id))
+
+        result = crs.fetchall()
+
+        srcMsgs = {}
+
+        for i in result:
+            srcMsgs[i[0]] = {"src":i[1]}
+
+        conn.commit()
+
+        crs.execute("SELECT id, message FROM messages WHERE dst_id = (%s)", (usr_id))
+
+        result = crs.fetchall()
+
+        dstMsgs = {}
+
+        for i in result:
+            dstMsgs[i[0]] = {"dst":i[1]}
+
+        conn.commit()
+
+        allMsgs = srcMsgs
+
+        allMsgs.update(dstMsgs)
+
+        allMsgs = dict(sorted(allMsgs.items()))
+
+        
+
+        return render_template("msgDetail.html", idEmailName=idEmailName, allMsgs=allMsgs)
 
 
 if __name__ == "__main__":

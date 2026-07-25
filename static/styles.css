@@ -365,7 +365,7 @@ aside a i{
     padding: 20px;
 }
 
-.msgR{
+.dst{
     display:flex;
     margin: .5rem 0;
     align-self: flex-start;
@@ -376,7 +376,7 @@ aside a i{
     box-shadow: 0 0 10px yellow;
 }
 
-.msgS{
+.src{
     display:flex;
     margin: .5rem 0;
     align-self: flex-end;
