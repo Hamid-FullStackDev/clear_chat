@@ -30,9 +30,38 @@
             {% endfor %}
         {% endfor %}
     </main>
-    <footer>
-        <input type="text" placeholder="Enter message...">
-        <span><i class="fa-solid fa-location-arrow"></i></span>
-    </footer>
+    <form>
+        <input type="text" id="txtMsg" placeholder="Enter message...">
+        <button type="submit" id="sendBtn"><i class="fa-solid fa-location-arrow"></i></button>
+    </form>
+
+    <script>
+        
+        const form = document.querySelector("form");    
+        
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault()
+            const txtMsg = document.getElementById("txtMsg").value;
+            if (txtMsg.length > 0){
+                const REQ = await fetch("/sendMsg/{{ dst_id }}", {
+                    method:"POST",
+                    headers:{
+                        "Content-Type":"application/json"
+                    },
+                    body: JSON.stringify(txtMsg)
+                })
+
+                
+                window.location.reload()
+
+                document.getElementById("txtMsg")
+
+
+            } else{
+                console.log("it does contains anything")
+            }
+        })
+
+    </script>
 </body>
 </html>

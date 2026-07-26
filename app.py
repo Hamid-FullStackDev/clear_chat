@@ -248,7 +248,35 @@ def messageUser(usr_id):
         print(allMsgs)
         
 
-        return render_template("msgDetail.html", idEmailName=idEmailName, allMsgs=allMsgs)
+        return render_template("msgDetail.html", idEmailName=idEmailName, allMsgs=allMsgs, dst_id=usr_id)
+
+
+@app.route("/sendMsg/<dst_id>", methods=["POST"])
+def sendMsg(dst_id):
+
+    user_id = session["user_id"]
+
+    data = request.get_json()
+
+    conn = pymysql.connect(
+        host="localhost",
+        user="root",
+        database="amail",
+        password="ClearPassword123!@#"
+    )
+
+    crs = conn.cursor()
+
+    crs.execute("""
+                INSERT INTO messages(src_id, dst_id, message)
+                VALUES(%s, %s, %s)
+                """, (user_id, dst_id, data))
+
+    conn.commit()
+    
+    RESP ={"status":True}
+
+    return jsonify(RESP)
 
 
 if __name__ == "__main__":

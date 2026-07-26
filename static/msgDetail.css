@@ -3,7 +3,7 @@ body{
     position: relative;
 }
 
-footer{
+form{
     position: sticky;
     bottom: 0;
     left: 0;
@@ -16,7 +16,7 @@ footer{
     padding: 0 8px;
 }
 
-footer input{
+form input{
     height: 3rem;
     width: 80%;
     color: black;
@@ -24,19 +24,19 @@ footer input{
     padding: 0 20px;
 }
 
-footer span{
+form button{
     display: flex;
     justify-content: center;
     align-items: center;
     border-radius: 100%;
     border: 2px solid yellow;
-    height: 80%;
-    aspect-ratio: 1/1;
+    height: 3.4rem;
+    width: 3.4rem;
     color: yellow;
     box-shadow: 0 0 10px yellow inset;
     transition: .3s ease
 }
 
-footer span:active{
+form button:active{
     transform: scale(.8);
 }
