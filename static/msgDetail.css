@@ -3,6 +3,10 @@ body{
     position: relative;
 }
 
+main{
+    height: auto;
+}
+
 form{
     position: sticky;
     bottom: 0;

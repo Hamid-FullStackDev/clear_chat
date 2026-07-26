@@ -167,18 +167,45 @@ def home():
     
     (email,) = crs.fetchone()
 
-    crs.execute("""
-                SELECT id, name, email FROM users 
-                WHERE id IN (SELECT src_id FROM messages 
-                             WHERE dst_id = (%s)
-                             UNION 
-                             SELECT dst_id FROM messages
-                             WHERE src_id = (%s))
-                """, (user_id, user_id))
-    
-    idsNamesEmails = crs.fetchall()
+    conn.commit()
 
-    return render_template("home.html", user_email=email, idsNamesEmails=idsNamesEmails)
+
+    crs.execute("""
+                SELECT m.id, m.src_id, u.name, u.email FROM messages m JOIN users u
+                ON m.src_id = u.id
+                WHERE m.dst_id = (%s)
+                """, (user_id))
+    
+    src = crs.fetchall()
+
+    src = sorted(src, reverse=True)
+
+    conn.commit()
+
+    crs.execute("""
+                SELECT m.id, m.dst_id, u.name, u.email FROM messages m JOIN users u
+                ON m.dst_id = u.id
+                WHERE m.src_id = (%s)
+                """, (user_id))
+    
+    dst = crs.fetchall()
+    dst = sorted(dst, reverse=True)
+
+
+    lookedId = []
+
+    allList = []
+
+    for i in src:
+        j = i[1]
+        if not j in lookedId:
+            allList.append(list(i))
+            lookedId.append(i[1])
+
+
+    
+
+    return render_template("home.html", user_email=email, allList=allList)
 
 
 @app.route("/users")
