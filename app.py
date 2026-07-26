@@ -71,6 +71,7 @@ def create():
     info = request.get_json()
 
     email = info["email"]
+    phone = info["phone"]
 
     conn = pymysql.connect(
         host="localhost",
@@ -81,20 +82,35 @@ def create():
 
     crs = conn.cursor()
 
-    crs.execute("SELECT email FROM users")
+    crs.execute("SELECT email, phone FROM users")
+
+    email = info["phone"]
 
     emails = crs.fetchall()
 
+    emailExist, phoneExist = False, False
+    
+
     exist = False
     for i in emails:
-        if email in i:
+        if email in i or phone in i:
             exist = True
+            if email in i:
+                emailExist = True
+            if phone in i:
+                phoneExist = True
     
     if exist:
-        RESP = {
-            "access":False,
-            "message":"Account already exsit!"
-        }
+        if phoneExist:
+            RESP = {
+                "access":False,
+                "message":"Account with this phone already exsit!"
+            }
+        elif emailExist:
+            RESP = {
+                "access":False,
+                "message":"Account with this email already exsit!"
+            }
     else:
         nickname = info["nickname"]
         phone = info["phone"]
@@ -222,8 +238,6 @@ def messageUser(usr_id):
         for i in result:
             srcMsgs[i[0]] = {"src":i[1]}
 
-        print(srcMsgs)
-
         conn.commit()
 
         crs.execute("SELECT id, message FROM messages WHERE dst_id = (%s) AND src_id = (%s) ", (usr_id, user_id))
@@ -235,7 +249,6 @@ def messageUser(usr_id):
         for i in result:
             dstMsgs[i[0]] = {"dst":i[1]}
 
-        print(dstMsgs)
 
         conn.commit()
 
@@ -244,9 +257,6 @@ def messageUser(usr_id):
         allMsgs.update(dstMsgs)
 
         allMsgs = dict(sorted(allMsgs.items()))
-
-        print(allMsgs)
-        
 
         return render_template("msgDetail.html", idEmailName=idEmailName, allMsgs=allMsgs, dst_id=usr_id)
 
