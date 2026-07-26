@@ -228,7 +228,14 @@ def users():
 
     idNamesEmails = crs.fetchall()
 
-    return render_template("users.html", idsNamesEmails=idNamesEmails)
+    names = []
+
+    for i in idNamesEmails:
+        names.append(i[1])
+
+    
+
+    return render_template("users.html", idsNamesEmails=idNamesEmails, names=names)
 
 @app.route("/messageUser/<usr_id>", methods=["GET", "POST"])
 def messageUser(usr_id):

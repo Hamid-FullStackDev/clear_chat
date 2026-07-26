@@ -282,7 +282,6 @@ main{
 section{
     display: flex;
     flex-direction: column;
-    border: 2px solid dodgerblue;
 }
 
 section a, aside a{

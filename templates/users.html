@@ -13,8 +13,8 @@
         <span style="text-align: center; display: block; color: yellow;">All Users</span>
     </header>
     <div class="searchDiv">
-        <input type="text" placeholder="Search for name...">
-        <span><i class="fa-solid fa-search"></i></span>
+        <input type="text" id="searchName" placeholder="Search for name...">
+        <span id="searchButton"><i class="fa-solid fa-search"></i></span>
     </div>
     <aside>
         {% for i in idsNamesEmails %}
@@ -23,12 +23,38 @@
                     <span><i class="fa-solid fa-user"></i></span>
                 </div>
                 <div class="name">
-                    <h2>{{ i[1] }}</h2>
+                    <h2 class="names">{{ i[1] }}</h2>
                     <span>{{ i[2] }}</span>
                 </div>
                 <span><i class="fa-solid fa-message"></i></span>
             </a>
         {% endfor %}
     </aside>
+    <script>
+        
+        const searchName = document.getElementById("searchName");
+        const searchButton = document.getElementById("searchButton");
+
+        searchButton.addEventListener("click", () => {
+            const srhNmTxt = document.getElementById("searchName").value
+            const searchNmTxt = srhNmTxt.toLowerCase()
+            if (!searchNmTxt.length < 1){
+                for (let contact of document.querySelectorAll(".message")){
+                    let n = contact.querySelector(".names").textContent
+                    let nm = n.toLowerCase()
+                    if (!nm.startsWith(searchNmTxt)){
+                        contact.style.display = "none"
+                    } else {
+                        contact.style.display = "flex"
+                    }
+                }
+            } else{
+                for (let contact of document.querySelectorAll(".message")){
+                    contact.style.display = "flex"
+                }
+            }
+        })
+                
+    </script>
 </body>
 </html>
