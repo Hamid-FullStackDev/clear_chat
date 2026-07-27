@@ -233,9 +233,20 @@ def users():
     for i in idNamesEmails:
         names.append(i[1])
 
+    crs.execute("SELECT friend_id FROM relations WHERE main_id = (%s)", (user_id))
+
+    result = crs.fetchall()
+
+    friendIds = []
+
+    for i in result:
+        friendIds.append(i[0])
+
+    print(friendIds)
+
     
 
-    return render_template("users.html", idsNamesEmails=idNamesEmails, names=names)
+    return render_template("users.html", idsNamesEmails=idNamesEmails, names=names, friendIds=friendIds)
 
 @app.route("/messageUser/<usr_id>", methods=["GET", "POST"])
 def messageUser(usr_id):
@@ -317,11 +328,15 @@ def sendMsg(dst_id):
                 """, (user_id, dst_id, data))
 
     conn.commit()
+
+    crs.execute("INSERT INTO relations(main_id, friend_id) VALUES (%s, %s), (%s, %s)", (user_id, dst_id, dst_id, user_id))
     
+    conn.commit()
+
     RESP ={"status":True}
 
     return jsonify(RESP)
 
 
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=8881)
+    app.run(debug=True, host="0.0.0.0", port="8080")

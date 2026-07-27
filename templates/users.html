@@ -8,9 +8,9 @@
     <link rel="stylesheet" href="../static/styles.css">
 </head>
 <body>
-    <header style="background: dodgerblue; border: 2px solid dodgerblue">
-        <h1><span style="color: red; font-size: 3rem">A</span>Mail Messagener</h1>
-        <span style="text-align: center; display: block; color: yellow;">All Users</span>
+    <header style="background: rgb(57, 107, 156);">
+        <h1>All Users</h1>
+        <span style="text-align: center; display: block;"><i style="color: yellow" class="fa-solid fa-users"></i></span>
     </header>
     <div class="searchDiv">
         <input type="text" id="searchName" placeholder="Search for name...">
@@ -20,7 +20,7 @@
         {% for i in idsNamesEmails %}
             <a href="/messageUser/{{i[0]}}" class="message">
                 <div class="icon">
-                    <span><i class="fa-solid fa-user"></i></span>
+                    <span><i style="color: rgb(57, 107, 156)" class="fa-solid fa-user"></i></span>
                 </div>
                 <div class="name">
                     <h2 class="names">{{ i[1] }}</h2>

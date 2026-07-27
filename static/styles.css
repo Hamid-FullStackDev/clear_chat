@@ -296,6 +296,10 @@ section a, aside a{
     text-decoration: none;
 }
 
+aside a{
+    background: rgb(57, 107, 156)
+}
+
 .name h2, .name span{
     color: yellow;
     overflow:hidden;
@@ -491,7 +495,7 @@ textarea{
     display: flex;
     justify-content: center;
     align-items: center;
-    background: dodgerblue;
+    background: rgb(57, 107, 156);
     height: 3rem;
     aspect-ratio: 1/1;
     border-radius: 100%;
